@@ -15,6 +15,24 @@ Android APK: https://baby-care-play.web.app/download/baby-care.apk
 - **Family**: several children, language switch, export/import a JSON backup. Data stays on the device.
 - Switch language any time with the **English / العربية** button in the header (remembered; first visit follows the phone's language).
 
+## Module 2 — Play & Learn (Numu Kidz-inspired redesign)
+
+The look follows the "learning worlds" style: deep-blue sky surfaces, sunny-yellow
+action buttons, big rounded cards and a lion mascot (Bibo, original flat SVG).
+
+- **Home**: sky hero with the mascot and this week's stats, a **Heroes of the week**
+  star board per child, and the 8 skill areas as **learning worlds** with progress
+  bars that jump straight to that world in Skills.
+- **Interactive stories**: 4 original bilingual stories (feelings, sharing, new
+  friends, bravery at the doctor) — page-by-page with picture scenes, listen-aloud
+  and a feelings question at the end.
+- **Games**: Find the letter (Arabic + English letters with example words),
+  Counting fun, and Memory match — praise and a star for finishing.
+- **Talk cards**: a picture sentence builder (starter + picture cards) that speaks
+  the sentence aloud, for toddlers and late talkers to say what they need.
+- Stars from stories and games are kept per child (`storyLog` / `gameLog` in the
+  same on-device data, included in backups made after this version).
+
 ## Commands
 
 ```bash

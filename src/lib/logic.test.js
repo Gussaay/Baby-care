@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ageMonths, skillMinutes, favourite, ageFits, isBackup, makeToy, demoState, sessionsFor } from './logic.js';
+import { ageMonths, skillMinutes, favourite, ageFits, isBackup, makeToy, demoState, sessionsFor, starsFor, weekStars } from './logic.js';
 import { domains, skills, toyTypes, skillById } from './catalogue.js';
+import { lettersAr, lettersEn, stories, talkStarters, talkCards, memorySets } from './content.js';
 import { dict } from './strings.js';
 
 test('ageMonths counts whole months', () => {
@@ -48,6 +49,44 @@ test('catalogue is translated and consistent', () => {
     assert.ok(x.name.en && x.name.ar, `${x.id} needs en + ar`);
   }
   for (const t of toyTypes) for (const s of t.skills) assert.ok(skillById[s], `${t.id} -> ${s}`);
+});
+
+test('stars count finished stories and games, per child and window', () => {
+  const now = new Date('2026-06-08T12:00:00').getTime();
+  const state = {
+    children: [{ id: 'a' }, { id: 'b' }],
+    storyLog: [
+      { childId: 'a', date: '2026-06-08' },
+      { childId: 'a', date: '2026-05-20' },
+      { childId: 'b', date: '2026-06-05' },
+    ],
+    gameLog: [{ childId: 'a', date: '2026-06-07' }],
+  };
+  assert.equal(starsFor(state, 'a', null, now), 3);
+  assert.equal(starsFor(state, 'a', 7, now), 2);
+  assert.equal(starsFor(state, 'all', null, now), 4);
+  assert.equal(starsFor(state, 'b', 7, now), 1);
+  const heroes = weekStars(state, now);
+  assert.equal(heroes[0].child.id, 'a');
+  assert.equal(heroes[0].stars, 2);
+});
+
+test('play content is translated and well-formed', () => {
+  assert.equal(lettersAr.length, 28);
+  assert.equal(lettersEn.length, 26);
+  for (const l of [...lettersAr, ...lettersEn]) {
+    assert.ok(l.ch && l.emoji && l.word.en && l.word.ar, `letter ${l.ch} needs ch, emoji, en + ar word`);
+  }
+  for (const s of stories) {
+    assert.ok(s.title.en && s.title.ar && s.pages.length >= 4, `story ${s.id}`);
+    for (const p of s.pages) assert.ok(p.scene && p.text.en && p.text.ar, `story ${s.id} page`);
+    assert.equal(s.quiz.options.length, 3);
+    assert.ok(s.quiz.answer >= 0 && s.quiz.answer < 3);
+    assert.ok(s.quiz.q.en && s.quiz.q.ar && s.quiz.praise.en && s.quiz.praise.ar);
+  }
+  for (const x of [...talkStarters, ...talkCards, ...memorySets]) {
+    assert.ok(x.emoji && (x.text?.en || x.name?.en) && (x.text?.ar || x.name?.ar), `${x.id} needs en + ar`);
+  }
 });
 
 test('every English string has an Arabic translation', () => {

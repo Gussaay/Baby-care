@@ -39,7 +39,7 @@ export function SkillChips({ ids, max = 99 }) {
 export function Btn({ variant = 'default', className = '', ...rest }) {
   const styles = {
     default: 'bg-white border border-slate-200 text-slate-700',
-    primary: 'bg-brand-500 text-white shadow-sm shadow-brand-200',
+    primary: 'bg-sun-400 text-slate-900 shadow-sm shadow-sun-500/40 border border-sun-400',
     danger: 'bg-white border border-red-200 text-red-600',
     on: 'bg-brand-500 text-white border border-brand-500',
   };
@@ -61,7 +61,7 @@ export function Badge({ warn, children }) {
 }
 
 export function Card({ className = '', as: Tag = 'div', ...rest }) {
-  return <Tag className={`rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100 ${className}`} {...rest} />;
+  return <Tag className={`rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-100 ${className}`} {...rest} />;
 }
 
 export function Field({ label, children }) {

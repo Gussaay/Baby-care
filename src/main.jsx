@@ -12,7 +12,7 @@ import './index.css';
 
 if (Capacitor.isNativePlatform()) {
   StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
-  StatusBar.setBackgroundColor({ color: '#E8577D' }).catch(() => {});
+  StatusBar.setBackgroundColor({ color: '#1D4ED8' }).catch(() => {});
   // No service worker inside the native app: the APK ships its own files.
   navigator.serviceWorker?.getRegistrations?.().then((regs) => regs.forEach((r) => r.unregister()));
 } else {

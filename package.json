@@ -1,6 +1,6 @@
 {
   "name": "baby-care",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Baby care - play organiser for families (React web + Capacitor mobile), English and Arabic",

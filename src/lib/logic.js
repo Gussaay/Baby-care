@@ -4,7 +4,7 @@ import { skillById, typeById } from './catalogue.js';
 export const DAY = 86400000;
 export const FORGOTTEN_DAYS = 14;
 
-export const blankState = () => ({ children: [], toys: [], sessions: [], selectedChild: 'all' });
+export const blankState = () => ({ children: [], toys: [], sessions: [], selectedChild: 'all', storyLog: [], gameLog: [] });
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 export const today = (now = new Date()) => isoDate(now);
 export const isoDate = (d) => {
@@ -74,6 +74,23 @@ export function isBackup(data) {
   return !!data && Array.isArray(data.toys) && Array.isArray(data.children) && Array.isArray(data.sessions);
 }
 
+// Stars: one per finished story or game (Module 2). Logs are lists of
+// { id, childId, kind/storyId/game, date } kept in state.storyLog / gameLog.
+export function starsFor(state, childId = 'all', days = null, now = Date.now()) {
+  const count = (log) => (log || []).filter(
+    (e) => (childId === 'all' || e.childId === childId) && (days == null || daysAgo(e.date, now) < days),
+  ).length;
+  return count(state.storyLog) + count(state.gameLog);
+}
+
+// This week's heroes: every child with their star count for the last 7 days,
+// most stars first (children with no stars yet are included, with 0).
+export function weekStars(state, now = Date.now()) {
+  return state.children
+    .map((c) => ({ child: c, stars: starsFor(state, c.id, 7, now) }))
+    .sort((a, b) => b.stars - a.stars);
+}
+
 export function makeToy(type, name) {
   const ty = typeById[type];
   return { id: uid(), name, type, emoji: ty.emoji, minAge: ty.age[0], maxAge: ty.age[1], skillIds: [...ty.skills], notes: '', createdAt: today(), archived: false };
@@ -99,5 +116,15 @@ export function demoState(lang = 'en') {
   const ago = (n) => isoDate(new Date(Date.now() - n * DAY));
   const sessions = [[0, 0, 1, 20, 3], [0, 2, 0, 10, 2], [1, 3, 2, 15, 3], [0, 5, 3, 15, 2], [1, 7, 1, 10, 3], [0, 1, 4, 20, 2], [1, 4, 5, 5, 1], [0, 0, 20, 30, 3]]
     .map(([k, t, d, m, e]) => ({ id: uid(), childId: kids[k].id, toyId: toys[t].id, date: ago(d), minutes: m, enjoyment: e, note: '' }));
-  return { children: kids, toys, sessions, selectedChild: kids[0].id };
+  const storyLog = [
+    { id: uid(), childId: kids[0].id, storyId: 'lost-ball', date: ago(1) },
+    { id: uid(), childId: kids[0].id, storyId: 'sara-shares', date: ago(3) },
+    { id: uid(), childId: kids[1].id, storyId: 'lost-ball', date: ago(2) },
+  ];
+  const gameLog = [
+    { id: uid(), childId: kids[0].id, game: 'letters', date: ago(0) },
+    { id: uid(), childId: kids[1].id, game: 'counting', date: ago(1) },
+    { id: uid(), childId: kids[1].id, game: 'memory', date: ago(4) },
+  ];
+  return { children: kids, toys, sessions, selectedChild: kids[0].id, storyLog, gameLog };
 }
