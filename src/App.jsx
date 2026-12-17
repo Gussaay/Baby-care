@@ -9,6 +9,7 @@ import Play from './pages/Play.jsx';
 import Skills from './pages/Skills.jsx';
 import PlayLog from './pages/PlayLog.jsx';
 import Family from './pages/Family.jsx';
+import Health from './pages/Health.jsx';
 import { ChildForm, LogForm, ToyDetail, ToyForm } from './components/Forms.jsx';
 
 const TABS = [
@@ -17,6 +18,7 @@ const TABS = [
   { id: 'play', icon: '🎮', label: 'navPlay', Page: Play },
   { id: 'skills', icon: '🌱', label: 'navSkills', Page: Skills },
   { id: 'log', icon: '📒', label: 'navLog', Page: PlayLog },
+  { id: 'health', icon: '🩺', label: 'navHealth', Page: Health },
   { id: 'family', icon: '👨‍👩‍👧', label: 'navFamily', Page: Family },
 ];
 const MODALS = { toyForm: ToyForm, toyDetail: ToyDetail, logForm: LogForm, childForm: ChildForm };
@@ -93,7 +95,7 @@ export default function App() {
       </button>
 
       <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur" style={{ paddingBottom: 'max(env(safe-area-inset-bottom), 0.25rem)' }}>
-        <div className="mx-auto grid max-w-4xl grid-cols-6">
+        <div className="mx-auto grid max-w-4xl grid-cols-7">
           {TABS.map((tab) => (
             <button key={tab.id} onClick={() => setView(tab.id)}
               className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold ${view === tab.id ? 'text-brand-600' : 'text-slate-500'}`}>

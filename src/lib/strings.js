@@ -14,7 +14,7 @@ export const dict = {
     child: 'Child',
     // nav
     navToys: 'Toys', navSkills: 'Skills', navLog: 'Play log', navFamily: 'Family',
-    navHome: 'Home', navPlay: 'Play',
+    navHome: 'Home', navHealth: 'Health', navPlay: 'Play',
     logPlay: 'Log play',
     // home (Module 2)
     hello: 'Hello!', playLearnGrow: 'Play, learn, grow',
@@ -100,7 +100,7 @@ export const dict = {
     allChildren: 'كل الأطفال',
     child: 'الطفل',
     navToys: 'الألعاب', navSkills: 'المهارات', navLog: 'سجل اللعب', navFamily: 'العائلة',
-    navHome: 'الرئيسية', navPlay: 'العب',
+    navHome: 'الرئيسية', navHealth: 'الصحة', navPlay: 'العب',
     logPlay: 'سجّل لعباً',
     hello: 'مرحباً!', playLearnGrow: 'نلعب، نتعلّم، ننمو',
     heroesWeek: 'أبطال هذا الأسبوع', stars: (n) => arCount(n, 'نجمة واحدة', 'نجمتان', 'نجوم', 'نجمة'),
