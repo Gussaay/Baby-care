@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "baby-care-play"
+  },
+  "targets": {
+    "baby-care-play": {
+      "hosting": {
+        "baby-care": [
+          "baby-care-play"
+        ],
+        "leen": [
+          "leen-qusay"
+        ]
+      }
+    }
   }
 }
